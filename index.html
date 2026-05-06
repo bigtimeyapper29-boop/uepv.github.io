@@ -1,12 +1,14 @@
 <html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>uepV · Roblox Scripter Portfolio</title>
+  <!-- Google Fonts + GSAP for smooth animations -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <style>
     * {
       margin: 0;
@@ -19,7 +21,19 @@
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
       color: #eef2ff;
       line-height: 1.5;
-      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Fade-up animation style */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .container {
@@ -173,7 +187,6 @@
       scroll-behavior: smooth;
       cursor: grab;
       padding-bottom: 16px;
-      /* Custom scrollbar styling */
       scrollbar-width: thin;
       scrollbar-color: #5ee0e0 #1e2a2f;
     }
@@ -275,7 +288,6 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Expanded card details */
     .card-details {
       border-top: 1px solid #2c3e44;
       margin: 0 20px 20px;
@@ -314,7 +326,6 @@
       padding: 0 20px 16px;
     }
 
-    /* availability block */
     .availability-block {
       background: #0c1117;
       border-radius: 24px;
@@ -347,7 +358,6 @@
       border-color: #9ef0f0;
     }
 
-    /* footer */
     .footer {
       border-top: 1px solid #1c262e;
       padding: 40px 0;
@@ -394,7 +404,7 @@
 
 <body>
 
-  <nav class="container">
+  <nav class="container fade-up">
     <div class="navbar">
       <div class="logo">uepV<span style="color:#5ee0e0;"></span></div>
       <div class="nav-links">
@@ -403,7 +413,7 @@
     </div>
   </nav>
 
-  <div class="hero">
+  <div class="hero fade-up">
     <div class="container">
       <div class="hero-badge">
         <i class="fas fa-code"></i> Roblox Developer · Scripter
@@ -423,7 +433,7 @@
   </div>
 
   <main class="container main-grid">
-    <div class="section-card">
+    <div class="section-card fade-up">
       <div class="section-title">
         <i class="fas fa-user-astronaut"></i> About me
       </div>
@@ -441,7 +451,7 @@
     </div>
 
     <!-- PAST WORKS (horizontal carousel) -->
-    <div class="section-card">
+    <div class="section-card fade-up">
       <div class="section-title">
         <i class="fas fa-cogs"></i> Showcase of some systems I built
       </div>
@@ -674,7 +684,7 @@
     </div>
 
     <!-- AVAILABILITY & CONTACT -->
-    <div class="section-card">
+    <div class="section-card fade-up">
       <div class="section-title">
         <i class="fas fa-calendar-alt"></i> Availability and Terms
       </div>
@@ -696,11 +706,32 @@
     </div>
   </main>
 
-  <footer class="footer container">
+  <footer class="footer container fade-up">
     <i class="fas fa-laptop-code"></i> uepV · Roblox scripter · custom systems: combat · trade · stats · quests · morphs · pathfinding · <i class="fas fa-globe"></i> 2026
   </footer>
 
   <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Fade-up animation for all elements
+    const fadeElements = document.querySelectorAll('.fade-up');
+    fadeElements.forEach(el => {
+      gsap.fromTo(el, 
+        { opacity: 0, y: 30 }, 
+        { 
+          opacity: 1, 
+          y: 0, 
+          duration: 0.8, 
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          }
+        }
+      );
+    });
+
+    // Carousel auto-scroll logic
     const container = document.getElementById('carouselContainer');
     let autoScrollInterval = null;
     let isHovering = false;
@@ -714,7 +745,7 @@
         if (!container) return;
         const maxScrollLeft = container.scrollWidth - container.clientWidth;
         if (maxScrollLeft <= 0) return;
-        let step = 1.2; // smooth movement
+        let step = 1; // Smooth movement
         let newScrollLeft = container.scrollLeft + step;
         if (newScrollLeft >= maxScrollLeft) {
           newScrollLeft = 0;
@@ -729,6 +760,7 @@
         autoScrollInterval = null;
       }
     }
+
     // Pause on hover
     if (container) {
       container.addEventListener('mouseenter', () => {
@@ -739,6 +771,7 @@
         isHovering = false;
         if (!userScrolling) startAutoScroll();
       });
+
       const onUserScroll = () => {
         if (userScrollTimeout) clearTimeout(userScrollTimeout);
         if (!userScrolling) {
@@ -750,15 +783,16 @@
           if (!isHovering) startAutoScroll();
         }, 3000);
       };
-      container.addEventListener('wheel', onUserScroll, {
-        passive: true
-      });
-      container.addEventListener('touchmove', onUserScroll, {
-        passive: true
-      });
+
+      container.addEventListener('wheel', onUserScroll, { passive: true });
+      container.addEventListener('touchmove', onUserScroll, { passive: true });
       container.addEventListener('scroll', onUserScroll);
     }
+
+    // Start auto-scroll after initial load
     startAutoScroll();
+
+    // Interactive card expansion
     document.querySelectorAll('.work-card').forEach(card => {
       card.addEventListener('click', (e) => {
         if (e.target.tagName === 'IFRAME' || e.target.tagName === 'A') return;
@@ -771,6 +805,7 @@
         }
       });
     });
+
     // Discord button handler
     const discordBtn = document.getElementById('discordLink');
     if (discordBtn) {
@@ -780,6 +815,8 @@
         window.open(discordProfile, "_blank");
       });
     }
+
+    // Smooth scroll for navigation links
     document.querySelectorAll('.nav-links a').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const targetId = this.getAttribute('href');
@@ -787,9 +824,7 @@
           const targetElement = document.querySelector(targetId);
           if (targetElement) {
             e.preventDefault();
-            targetElement.scrollIntoView({
-              behavior: 'smooth'
-            });
+            targetElement.scrollIntoView({ behavior: 'smooth' });
           }
         }
       });
