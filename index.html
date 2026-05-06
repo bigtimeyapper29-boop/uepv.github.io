@@ -1,0 +1,810 @@
+<html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>uepV · Roblox Scripter Portfolio</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0c10;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ========== NAVIGATION ========== */
+    .navbar {
+      padding: 24px 0;
+      border-bottom: 1px solid #1e2a2f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #a5f3fc, #5ee0e0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #b9c7d4;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: #7ee0e0;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      padding: 80px 0 64px;
+      background: radial-gradient(ellipse at 70% 30%, #10161c, #080b0e);
+      border-bottom: 1px solid #1f2a2f;
+    }
+
+    .hero-badge {
+      background: #1e2a32;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: #7ee0e0;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 24px;
+      border: 1px solid #2f4048;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .hero-gradient-text {
+      background: linear-gradient(135deg, #ffffff, #7ee0e0, #5aa9dd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      max-width: 680px;
+      color: #bfd6e6;
+      margin-bottom: 32px;
+      border-left: 3px solid #5ee0e0;
+      padding-left: 24px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-top: 16px;
+    }
+
+    .stat-item {
+      background: #0f151c;
+      padding: 8px 20px;
+      border-radius: 48px;
+      border: 1px solid #25343d;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    .stat-item i {
+      margin-right: 8px;
+      color: #5ee0e0;
+    }
+
+    /* ========== MAIN LAYOUT ========== */
+    .main-grid {
+      margin: 72px 0 80px;
+    }
+
+    .section-card {
+      background: #0f131a;
+      border-radius: 32px;
+      padding: 40px 40px;
+      margin-bottom: 56px;
+      border: 1px solid #20262e;
+      transition: all 0.2s;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #2c3e44;
+      padding-bottom: 16px;
+    }
+
+    .section-title i {
+      color: #5ee0e0;
+      font-size: 1.6rem;
+    }
+
+    /* ========== HORIZONTAL CAROUSEL ========== */
+    .carousel-container {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      cursor: grab;
+      padding-bottom: 16px;
+      /* Custom scrollbar styling */
+      scrollbar-width: thin;
+      scrollbar-color: #5ee0e0 #1e2a2f;
+    }
+
+    .carousel-container::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .carousel-container::-webkit-scrollbar-track {
+      background: #1e2a2f;
+      border-radius: 10px;
+    }
+
+    .carousel-container::-webkit-scrollbar-thumb {
+      background: #5ee0e0;
+      border-radius: 10px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      padding: 8px 4px;
+    }
+
+    .work-card {
+      flex: 0 0 360px;
+      background: #080c10;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #232b32;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+      height: fit-content;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: #5ee0e0;
+      box-shadow: 0 20px 28px -12px rgba(0, 255, 255, 0.08);
+    }
+
+    .video-preview {
+      background: radial-gradient(circle at 30% 20%, #111d24, #030608);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0;
+      border-bottom: 1px solid #1f2c34;
+    }
+
+    .video-wrapper {
+      left: 0;
+      width: 100%;
+      height: 0;
+      position: relative;
+      padding-bottom: 56.25%;
+    }
+
+    .video-wrapper iframe {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    .work-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 20px 20px 8px;
+    }
+
+    .work-card p {
+      margin: 0 20px 14px;
+      font-size: 0.85rem;
+      color: #b1c6d8;
+      line-height: 1.45;
+    }
+
+    .tech-tags {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 20px 20px;
+      margin: 0;
+    }
+
+    .tech-tags li {
+      background: #1a2630;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #a8e6e6;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Expanded card details */
+    .card-details {
+      border-top: 1px solid #2c3e44;
+      margin: 0 20px 20px;
+      padding-top: 16px;
+      display: none;
+    }
+
+    .work-card.expanded .card-details {
+      display: block;
+    }
+
+    .feature-list {
+      list-style: none;
+    }
+
+    .feature-list li {
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #bfd6e6;
+    }
+
+    .feature-list li i {
+      color: #5ee0e0;
+      font-size: 0.75rem;
+      margin-top: 4px;
+    }
+
+    .expand-icon {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5ee0e0;
+      margin-top: 8px;
+      padding: 0 20px 16px;
+    }
+
+    /* availability block */
+    .availability-block {
+      background: #0c1117;
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #2c3a42;
+      margin: 24px 0 12px;
+    }
+
+    .discord-btn {
+      background: #1f3b44;
+      border: 1px solid #5ee0e0;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .discord-btn:hover {
+      background: #2a4e5c;
+      border-color: #9ef0f0;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 1px solid #1c262e;
+      padding: 40px 0;
+      text-align: center;
+      color: #6a869b;
+      font-size: 0.8rem;
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+
+      .section-card {
+        padding: 28px 24px;
+      }
+
+      .work-card {
+        flex: 0 0 300px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .work-card {
+        flex: 0 0 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="container">
+    <div class="navbar">
+      <div class="logo">uepV<span style="color:#5ee0e0;"></span></div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Buy</a>
+        <a href="#">Tutorials</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <i class="fas fa-code"></i> Roblox Developer · 4+ years
+      </div>
+      <h1>Roblox Developer,<br>
+        <span class="hero-gradient-text">Scripter</span>
+      </h1>
+      <div class="hero-description">
+        I am a roblox developer specializing in scripting Front end and back end
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><i class="fas fa-check-circle"></i> 30+ commisions completed</div>
+        <div class="stat-item"><i class="fas fa-terminal"></i> Full-system debugging</div>
+        <div class="stat-item"><i class="fas fa-tachometer-alt"></i> Low latency / optimized</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container main-grid">
+    <div class="section-card">
+      <div class="section-title">
+        <i class="fas fa-user-astronaut"></i> About me
+      </div>
+      <p style="font-size: 1.05rem; margin-bottom: 12px; max-width: 85%;">
+        Roblox scripter with 4+ years, specialized in <strong>combat systems, abilities, and UI scripting</strong>.
+        Most of my commissions are major clean-up and debugging — I make legacy codebases stable and extendable.
+      </p>
+      <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
+        <span class="stat-item" style="background:#0b1015;"><i class="fas fa-gamepad"></i> Combat</span>
+        <span class="stat-item" style="background:#0b1015;"><i class="fas fa-magic"></i> Abilities / Skills</span>
+        <span class="stat-item" style="background:#0b1015;"><i class="fas fa-chart-line"></i> Stats / Progression</span>
+        <span class="stat-item" style="background:#0b1015;"><i class="fas fa-exchange-alt"></i> Trade systems</span>
+        <span class="stat-item" style="background:#0b1015;"><i class="fas fa-database"></i> Datastore / Data saving</span>
+      </div>
+    </div>
+
+    <!-- PAST WORKS (horizontal carousel) -->
+    <div class="section-card">
+      <div class="section-title">
+        <i class="fas fa-cogs"></i> Showcase
+      </div>
+      <p style="margin-bottom: 24px; color: #9eb3c5;"><i class="fas fa-info-circle"></i> Click any card for full details.</p>
+
+      <div class="carousel-container" id="carouselContainer">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- 1. Morph System -->
+          <div class="work-card" data-system="morph">
+            <div class="video-preview">
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1l4kr7cEsDM0TRcWd84imF5wlI-Sp39bG/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+            </div>
+            <h3>Morph System</h3>
+            <p>Collection, hints, category filters, locked morphs, Datastore saving, smooth morphing logic.</p>
+            <ul class="tech-tags">
+              <li>Datastore</li>
+              <li>Unlock conditions</li>
+              <li>Category UI</li>
+            </ul>
+            <div class="card-details">
+              <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Collection system with hints</li>
+                <li><i class="fas fa-check-circle"></i> Category filters for morph organization</li>
+                <li><i class="fas fa-check-circle"></i> Locked morphs with unlock conditions</li>
+                <li><i class="fas fa-check-circle"></i> Datastore saving for persistent progression</li>
+                <li><i class="fas fa-check-circle"></i> Smooth morphing logic with visual feedback</li>
+              </ul>
+            </div>
+            <div class="expand-icon"><i class="fas fa-chevron-down"></i> Click to expand</div>
+          </div>
+
+          <!-- 2. AI Pathfinding & Combat -->
+          <div class="work-card" data-system="ai">
+            <div class="video-preview">
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/18ru0cJoGpxwbOKo_PcN9eI_ao7qIBIGQ/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+            </div>
+            <h3>AI Pathfinding & Combat</h3>
+            <p>Ranged/melee attacks, dynamic pathfinding, tool usage, idle/aggro states — fully server-authoritative.</p>
+            <ul class="tech-tags">
+              <li>PathfindingService</li>
+              <li>Combat AI</li>
+              <li>Tool integration</li>
+            </ul>
+            <div class="card-details">
+              <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> NPC attack, follow, and idle states</li>
+                <li><i class="fas fa-check-circle"></i> Pathfinding for dynamic map movement</li>
+                <li><i class="fas fa-check-circle"></i> NPCs using tools (ranged and melee attacks)</li>
+                <li><i class="fas fa-check-circle"></i> Placement system for NPC positioning</li>
+              </ul>
+            </div>
+            <div class="expand-icon"><i class="fas fa-chevron-down"></i> Click to expand</div>
+          </div>
+
+          <!-- 3. Combat System (two videos) -->
+          <div class="work-card" data-system="combat">
+            <div class="video-preview">
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/16mVXmq5xX5L5fSibIDWXxHXWV65ytqJL/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1egLdYHo25g4RxDduafhxjl3WnUye73Zz/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+            </div>
+            <h3>Full Combat System</h3>
+            <p>M1 4-hit combo, ground slam, directional dash, mobile support, block/parry, hitbox validation.</p>
+            <ul class="tech-tags">
+              <li>R15/R6</li>
+              <li>Directional animations</li>
+              <li>Mobile UI</li>
+            </ul>
+            <div class="card-details">
+              <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> M1 4-hit combo system</li>
+                <li><i class="fas fa-check-circle"></i> Ground slam and grab animations</li>
+                <li><i class="fas fa-check-circle"></i> Sound and visual effects</li>
+                <li><i class="fas fa-check-circle"></i> Block and parry mechanics</li>
+                <li><i class="fas fa-check-circle"></i> Direction-based dash animations</li>
+                <li><i class="fas fa-check-circle"></i> Sprint functionality</li>
+                <li><i class="fas fa-check-circle"></i> Mobile support with customizable buttons</li>
+                <li><i class="fas fa-check-circle"></i> Supports both R15 and R6 rigs</li>
+              </ul>
+            </div>
+            <div class="expand-icon"><i class="fas fa-chevron-down"></i> Click to expand</div>
+          </div>
+
+          <!-- 4. Quest System (two videos) -->
+          <div class="work-card" data-system="quest">
+            <div class="video-preview">
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1-Mc9ph4ns68zsFygEnPAIfASVj722gau/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1sBZdQ7sgh_oIwLdOYL1hyNG5131QvumV/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+            </div>
+            <h3>Quest Framework</h3>
+            <p>Multiple NPCs, story/daily/weekly/archon quests, kill/collect/location tasks, reward handling.</p>
+            <ul class="tech-tags">
+              <li>Quest types</li>
+              <li>Reward distribution</li>
+              <li>Active quest limit</li>
+            </ul>
+            <div class="card-details">
+              <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Multiple NPCs for receiving quests</li>
+                <li><i class="fas fa-check-circle"></i> Active quests cannot be used again</li>
+                <li><i class="fas fa-check-circle"></i> Story mode quests with patterns</li>
+                <li><i class="fas fa-check-circle"></i> Different quest types: Story, Daily, Weekly, Archon, Secondary</li>
+                <li><i class="fas fa-check-circle"></i> Organized UI for quest tracking</li>
+                <li><i class="fas fa-check-circle"></i> Rewards after tasks: items, level, XP</li>
+                <li><i class="fas fa-check-circle"></i> Quest objectives: kill players, kill mobs, collect orbs, go to location</li>
+              </ul>
+            </div>
+            <div class="expand-icon"><i class="fas fa-chevron-down"></i> Click to expand</div>
+          </div>
+
+          <!-- 5. Chest & Crate System -->
+          <div class="work-card" data-system="chest">
+            <div class="video-preview">
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1hx0z0rUyTKNRq3YMrnr02dhSJi4HFmFz/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+            </div>
+            <h3>Chest & Crate System</h3>
+            <p>One-time, daily/weekly/hourly timers, key-locked chests, reward animations, selection GUI.</p>
+            <ul class="tech-tags">
+              <li>Timers</li>
+              <li>Key gates</li>
+              <li>Reward preview</li>
+            </ul>
+            <div class="card-details">
+              <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Variants: One-time, Daily, Weekly, Every Hour, Every Minute, Key Crate</li>
+                <li><i class="fas fa-check-circle"></i> Item rewards, coins, XP</li>
+                <li><i class="fas fa-check-circle"></i> Respawns after specific amount of time</li>
+                <li><i class="fas fa-check-circle"></i> Selection system to choose rewards</li>
+                <li><i class="fas fa-check-circle"></i> Notification of what you get with sound feedback</li>
+              </ul>
+            </div>
+            <div class="expand-icon"><i class="fas fa-chevron-down"></i> Click to expand</div>
+          </div>
+
+          <!-- 6. Rewards System -->
+          <div class="work-card" data-system="rewards">
+            <div class="video-preview">
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1iEBKmtVvE0cFqIOjFck3Q4BLpgkvTZp1/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+            </div>
+            <h3>Rewards System</h3>
+            <p>Per-mob loot, animated level up, mob-level based rewards.</p>
+            <ul class="tech-tags">
+              <li>Dynamic loot tables</li>
+              <li>Level scaling</li>
+              <li>Visual feedback</li>
+            </ul>
+            <div class="card-details">
+              <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Rewards for killing a mob (Coins, Items, XP)</li>
+                <li><i class="fas fa-check-circle"></i> Different rewards per mob type</li>
+                <li><i class="fas fa-check-circle"></i> Animated level up and XP gain display</li>
+                <li><i class="fas fa-check-circle"></i> Mob level based rewards (higher mob level = bigger rewards)</li>
+              </ul>
+            </div>
+            <div class="expand-icon"><i class="fas fa-chevron-down"></i> Click to expand</div>
+          </div>
+
+          <!-- 7. Stats System -->
+          <div class="work-card" data-system="stats">
+            <div class="video-preview">
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1Bycc032ku6KRYf_lqM-jLI7tbVzA1Npg/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+            </div>
+            <h3>Stats System</h3>
+            <p>Animated circle level bar, custom point allocation, class-based progression, 300 max level.</p>
+            <ul class="tech-tags">
+              <li>Data persistence</li>
+              <li>Point-based stats</li>
+              <li>Class system</li>
+            </ul>
+            <div class="card-details">
+              <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Level display with animated circular progress bar</li>
+                <li><i class="fas fa-check-circle"></i> Custom add points system</li>
+                <li><i class="fas fa-check-circle"></i> Specific levels unlock different classes (Noob, Pro, Hacker)</li>
+                <li><i class="fas fa-check-circle"></i> Stats are applied to player data</li>
+                <li><i class="fas fa-check-circle"></i> Points obtained from levels and rewards</li>
+                <li><i class="fas fa-check-circle"></i> Higher level requires more points</li>
+                <li><i class="fas fa-check-circle"></i> 300 max level (cannot go higher or lower)</li>
+              </ul>
+            </div>
+            <div class="expand-icon"><i class="fas fa-chevron-down"></i> Click to expand</div>
+          </div>
+
+          <!-- 8. Trade System -->
+          <div class="work-card" data-system="trade">
+            <div class="video-preview">
+              <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1xtmU7FXHKmxNstluAfzmAC4aRS8QPl2Q/preview" allowfullscreen scrolling="no" allow="encrypted-media *;"></iframe>
+              </div>
+            </div>
+            <h3>Trade System</h3>
+            <p>Seat-based trading, stackable items, fair value check, two-step verification.</p>
+            <ul class="tech-tags">
+              <li>Value balancing</li>
+              <li>Category filters</li>
+              <li>Transaction safety</li>
+            </ul>
+            <div class="card-details">
+              <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Involves a seat to trade with player</li>
+                <li><i class="fas fa-check-circle"></i> Stackable items support</li>
+                <li><i class="fas fa-check-circle"></i> Trade values to determine if trade is fair</li>
+                <li><i class="fas fa-check-circle"></i> Two-step verification (asks players if they are sure)</li>
+                <li><i class="fas fa-check-circle"></i> Fair system: must be within 20% value range to process</li>
+                <li><i class="fas fa-check-circle"></i> Cannot decline while trade is processing</li>
+                <li><i class="fas fa-check-circle"></i> Categories for items</li>
+              </ul>
+            </div>
+            <div class="expand-icon"><i class="fas fa-chevron-down"></i> Click to expand</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AVAILABILITY & CONTACT -->
+    <div class="section-card">
+      <div class="section-title">
+        <i class="fas fa-calendar-alt"></i> availability & terms
+      </div>
+      <div class="availability-block">
+        <div>
+          <i class="fas fa-clock"></i> <strong> Active 4-10 hours/day</strong> · Monday–Saturday (UTC+8)<br>
+          <i class="fas fa-briefcase"></i> Open for: long/short term · commissions · part-time<br>
+          <i class="fas fa-dollar-sign"></i> <strong>Payment: USD only</strong> (PayPal)<br>
+          <i class="fab fa-discord"></i> <strong>Discord:</strong> <span style="color:#5ee0e0;">.uepv</span>
+        </div>
+        <a href="#" class="discord-btn" id="discordLink"><i class="fab fa-discord"></i> DM me on Discord</a>
+      </div>
+      <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between;">
+        <div><i class="fas fa-check-circle" style="color:#5ee0e0;"></i> Clean and organized scripts</div>
+        <div><i class="fas fa-check-circle" style="color:#5ee0e0;"></i> Focus on quality & performance</div>
+        <div><i class="fas fa-check-circle" style="color:#5ee0e0;"></i> Reliable & easy to work with</div>
+        <div><i class="fas fa-check-circle" style="color:#5ee0e0;"></i> Clear communication & updates</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer container">
+    <i class="fas fa-laptop-code"></i> uepV · Roblox scripter · custom systems: combat · trade · stats · quests · morphs · pathfinding · <i class="fas fa-globe"></i> 2026
+  </footer>
+
+  <script>
+    // Carousel auto-scroll logic
+    const container = document.getElementById('carouselContainer');
+    let autoScrollInterval = null;
+    let isHovering = false;
+    let userScrolling = false;
+    let userScrollTimeout = null;
+
+    function startAutoScroll() {
+      if (autoScrollInterval) clearInterval(autoScrollInterval);
+      autoScrollInterval = setInterval(() => {
+        if (isHovering || userScrolling) return;
+        if (!container) return;
+        const maxScrollLeft = container.scrollWidth - container.clientWidth;
+        if (maxScrollLeft <= 0) return;
+        let step = 1.2; // smooth movement
+        let newScrollLeft = container.scrollLeft + step;
+        if (newScrollLeft >= maxScrollLeft) {
+          newScrollLeft = 0;
+        }
+        container.scrollLeft = newScrollLeft;
+      }, 20);
+    }
+
+    function stopAutoScroll() {
+      if (autoScrollInterval) {
+        clearInterval(autoScrollInterval);
+        autoScrollInterval = null;
+      }
+    }
+    // Pause on hover
+    if (container) {
+      container.addEventListener('mouseenter', () => {
+        isHovering = true;
+        stopAutoScroll();
+      });
+      container.addEventListener('mouseleave', () => {
+        isHovering = false;
+        // only restart if no user scroll timeout active
+        if (!userScrolling) startAutoScroll();
+      });
+      // Detect manual scroll (wheel, touchmove) to pause auto-scroll temporarily
+      const onUserScroll = () => {
+        if (userScrollTimeout) clearTimeout(userScrollTimeout);
+        if (!userScrolling) {
+          userScrolling = true;
+          stopAutoScroll();
+        }
+        userScrollTimeout = setTimeout(() => {
+          userScrolling = false;
+          if (!isHovering) startAutoScroll();
+        }, 3000);
+      };
+      container.addEventListener('wheel', onUserScroll, {
+        passive: true
+      });
+      container.addEventListener('touchmove', onUserScroll, {
+        passive: true
+      });
+      container.addEventListener('scroll', onUserScroll); // for manual scrollbar drag
+    }
+    // Start auto-scroll after initial load
+    startAutoScroll();
+    // Interactive card expansion (unchanged)
+    document.querySelectorAll('.work-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.tagName === 'IFRAME' || e.target.tagName === 'A') return;
+        card.classList.toggle('expanded');
+        const icon = card.querySelector('.expand-icon i');
+        if (card.classList.contains('expanded')) {
+          icon.className = 'fas fa-chevron-up';
+        } else {
+          icon.className = 'fas fa-chevron-down';
+        }
+      });
+    });
+    // Discord button handler
+    const discordBtn = document.getElementById('discordLink');
+    if (discordBtn) {
+      discordBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const discordProfile = "https://discord.com/users/869183238965440572";
+        window.open(discordProfile, "_blank");
+      });
+    }
+    // Smooth scroll for navigation links (only if section exists)
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== '#') {
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
