@@ -5,9 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>uepV · Roblox Scripter Portfolio</title>
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * {
@@ -410,18 +408,18 @@
   <div class="hero">
     <div class="container">
       <div class="hero-badge">
-        <i class="fas fa-code"></i> Roblox Developer · 4+ years
+        <i class="fas fa-code"></i> Roblox Developer · Scripter
       </div>
-      <h1>Roblox Developer,<br>
-        <span class="hero-gradient-text">Scripter</span>
+      <h1>Hello Im uepV,<br>
+        <span class="hero-gradient-text">Im an intermediate scripter</span>
       </h1>
       <div class="hero-description">
         I am a roblox developer specializing in scripting Front end and back end
       </div>
       <div class="hero-stats">
         <div class="stat-item"><i class="fas fa-check-circle"></i> 30+ commisions completed</div>
-        <div class="stat-item"><i class="fas fa-terminal"></i> Full-system debugging</div>
-        <div class="stat-item"><i class="fas fa-tachometer-alt"></i> Low latency / optimized</div>
+        <div class="stat-item"><i class="fas fa-terminal"></i> Debugger</div>
+        <div class="stat-item"><i class="fas fa-tachometer-alt"></i> Prioritizes time and quality</div>
       </div>
     </div>
   </div>
@@ -432,8 +430,8 @@
         <i class="fas fa-user-astronaut"></i> About me
       </div>
       <p style="font-size: 1.05rem; margin-bottom: 12px; max-width: 85%;">
-        Roblox scripter with 4+ years, specialized in <strong>combat systems, abilities, and UI scripting</strong>.
-        Most of my commissions are major clean-up and debugging — I make legacy codebases stable and extendable.
+        Roblox scripter with years of experience, specialized in <strong>combat systems, abilities, and UI scripting</strong>.
+        Most of my commissions are major clean up and debugging, but I can create full scale systems.
       </p>
       <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
         <span class="stat-item" style="background:#0b1015;"><i class="fas fa-gamepad"></i> Combat</span>
@@ -447,7 +445,7 @@
     <!-- PAST WORKS (horizontal carousel) -->
     <div class="section-card">
       <div class="section-title">
-        <i class="fas fa-cogs"></i> Showcase
+        <i class="fas fa-cogs"></i> Showcase of some systems I built
       </div>
       <p style="margin-bottom: 24px; color: #9eb3c5;"><i class="fas fa-info-circle"></i> Click any card for full details.</p>
 
@@ -680,7 +678,7 @@
     <!-- AVAILABILITY & CONTACT -->
     <div class="section-card">
       <div class="section-title">
-        <i class="fas fa-calendar-alt"></i> availability & terms
+        <i class="fas fa-calendar-alt"></i> Availability and Terms
       </div>
       <div class="availability-block">
         <div>
@@ -705,7 +703,6 @@
   </footer>
 
   <script>
-    // Carousel auto-scroll logic
     const container = document.getElementById('carouselContainer');
     let autoScrollInterval = null;
     let isHovering = false;
@@ -742,10 +739,8 @@
       });
       container.addEventListener('mouseleave', () => {
         isHovering = false;
-        // only restart if no user scroll timeout active
         if (!userScrolling) startAutoScroll();
       });
-      // Detect manual scroll (wheel, touchmove) to pause auto-scroll temporarily
       const onUserScroll = () => {
         if (userScrollTimeout) clearTimeout(userScrollTimeout);
         if (!userScrolling) {
@@ -763,11 +758,9 @@
       container.addEventListener('touchmove', onUserScroll, {
         passive: true
       });
-      container.addEventListener('scroll', onUserScroll); // for manual scrollbar drag
+      container.addEventListener('scroll', onUserScroll);
     }
-    // Start auto-scroll after initial load
     startAutoScroll();
-    // Interactive card expansion (unchanged)
     document.querySelectorAll('.work-card').forEach(card => {
       card.addEventListener('click', (e) => {
         if (e.target.tagName === 'IFRAME' || e.target.tagName === 'A') return;
@@ -789,7 +782,6 @@
         window.open(discordProfile, "_blank");
       });
     }
-    // Smooth scroll for navigation links (only if section exists)
     document.querySelectorAll('.nav-links a').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const targetId = this.getAttribute('href');
